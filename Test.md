@@ -1,8 +1,25 @@
 # Protocol Documentation
 
+## Table of Contents
+* [Booking.proto](#Booking.proto)
+ * [Booking](#com.example.Booking)
+ * [BookingStatus](#com.example.BookingStatus)
+* [Customer.proto](#Customer.proto)
+ * [Address](#com.example.Address)
+ * [Customer](#com.example.Customer)
+* [Vehicle.proto](#Vehicle.proto)
+ * [Manufacturer](#com.example.Manufacturer)
+ * [Model](#com.example.Model)
+ * [Vehicle](#com.example.Vehicle)
+ * [Vehicle.Category](#com.example.Vehicle.Category)
 
+
+
+<a name="Booking.proto"/>
 ## Booking.proto
+<a style="float: right;" href="#top">Foo</a>
 
+<a name="com.example.Booking"/>
 ### Booking
 
 Represents the booking of a vehicle.
@@ -18,6 +35,7 @@ Vehicles are some cool shit. But drive carefully!
 | payment_received | bool | required | Has payment been received? |
 
 
+<a name="com.example.BookingStatus"/>
 ### BookingStatus
 
 Represents the status of a vehicle booking.
@@ -29,8 +47,11 @@ Represents the status of a vehicle booking.
 
 
 
+<a name="Customer.proto"/>
 ## Customer.proto
+<a style="float: right;" href="#top">Foo</a>
 
+<a name="com.example.Address"/>
 ### Address
 
 Represents a mail address.
@@ -45,6 +66,7 @@ Represents a mail address.
 | country | string | required | Address country. |
 
 
+<a name="com.example.Customer"/>
 ### Customer
 
 Represents a customer.
@@ -61,8 +83,11 @@ Represents a customer.
 
 
 
+<a name="Vehicle.proto"/>
 ## Vehicle.proto
+<a style="float: right;" href="#top">Foo</a>
 
+<a name="com.example.Manufacturer"/>
 ### Manufacturer
 
 Represents a manufacturer of cars.
@@ -75,6 +100,7 @@ Represents a manufacturer of cars.
 | details | string | optional | Manufacturer details (minimum orders et.c.). |
 
 
+<a name="com.example.Model"/>
 ### Model
 
 Represents a vehicle model.
@@ -88,6 +114,7 @@ Represents a vehicle model.
 | daily_hire_rate_cents | sint32 | required | Cents per day. |
 
 
+<a name="com.example.Vehicle"/>
 ### Vehicle
 
 Represents a vehicle that can be hired.
@@ -103,6 +130,7 @@ Represents a vehicle that can be hired.
 | daily_hire_rate_cents | sint32 | optional | Cents per day.Taken from model if unspecified. |
 
 
+<a name="com.example.Vehicle.Category"/>
 ### Vehicle.Category
 
 Represents a vehicle category. E.g. &quot;Sedan&quot; or &quot;Truck&quot;.
