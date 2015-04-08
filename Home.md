@@ -1,1 +1,1 @@
-Welcome to the protoc-gen-doc wiki!
+There's no user-facing content here. All I have here is a [[Release Checklist]].
