@@ -1,6 +1,6 @@
 1. Update version number in `protoc-gen-doc.pro`.
 2. Update version number in `pkg/*`
-3. Add `%changelog` entries to `pkg/debian.changelog` and `pkg/protoc-gen-doc.spec`.
+3. Add change entries to `pkg/debian.changelog` and `pkg/protoc-gen-doc.spec`.
 4. `git tag -a vX.Y`
 5. `git push`
 6. `git push --tags`
