@@ -240,4 +240,4 @@ The tool also provides a couple of Mustache lambdas that can be useful if you're
 
 * `{#nobr}...{/nobr}` strips CR and CRLF sequences.
 * `{#p}...{/p}` wraps each blank-line separated paragraph in `<p>...</p>`.
-* `{#para}...{/para} wraps each blank-line separated paragraph in `<para>...</para>`.
+* `{#para}...{/para}` wraps each blank-line separated paragraph in `<para>...</para>`.
