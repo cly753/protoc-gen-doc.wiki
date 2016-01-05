@@ -1,1 +1,4 @@
-There's no user-facing content here. All I have here is a [[Release Checklist]].
+Only two pages here:
+
+ * The page on [[Custom Templates]]
+ * And my own [[Release Checklist]]
