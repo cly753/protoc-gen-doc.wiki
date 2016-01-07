@@ -61,7 +61,7 @@ would result in the output
       optional Person owner Owner of the pet.
 ```
 
-## Template Data
+## Template Input Data Format
 
 The custom Mustache template is instantiated with data having the following structure:
 
