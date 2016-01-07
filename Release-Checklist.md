@@ -1,4 +1,4 @@
-1. Build `master` on Windows to make sure it'll work.
+1. Build Windows `.zip` from `master` branch in VirtualBox to make sure it'll work.
 2. Update version number in `protoc-gen-doc.pro`.
 3. Update version number in `pkg/*`
 4. Add change entries to `pkg/debian.changelog` and `pkg/protoc-gen-doc.spec`.
