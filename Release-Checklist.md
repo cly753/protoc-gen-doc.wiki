@@ -8,10 +8,14 @@
 8. Upload new `_service` to [Open Build Service](https://build.opensuse.org/package/show/home:estan:protoc-gen-doc/protoc-gen-doc).
 9. Wait for packages to finish building.
 10. Build Windows `.zip` from `vX.Y` tag in VirtualBox.
-11. Create [GitHub Release](https://github.com/estan/protoc-gen-doc/releases) for tag `vX.Y`.
-12. Attach Windows `.zip` to the release.
+11. Build CentOS 7 x64 `.rpm` in Docker container (see below).
+12. Create [GitHub Release](https://github.com/estan/protoc-gen-doc/releases) for tag `vX.Y`.
+  1. Attach Windows `.zip`.
+  2. Attach CentOS 7 x64 `.rpm`.
 
-...and if I feel up for it, run
+## CentOS 7 RPM
+
+OBS doesn't have the EPEL repositories, so do
 
     yum install -y epel-release
     yum install -y protobuf-devel
