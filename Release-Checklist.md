@@ -7,7 +7,7 @@
 7. `git push --tags`
 8. Upload new `_service` to [Open Build Service](https://build.opensuse.org/package/show/home:estan:protoc-gen-doc/protoc-gen-doc).
 9. Wait for packages to finish building.
-10. Build Windows `.zip` in VirtualBox.
+10. Build Windows `.zip` from `vX.Y` tag in VirtualBox.
 11. Create [GitHub Release](https://github.com/estan/protoc-gen-doc/releases) for tag `vX.Y`.
 12. Attach Windows `.zip` to the release.
 
