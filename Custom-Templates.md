@@ -32,7 +32,7 @@ message Pet {
 }
 ```
 
-using the custom Mustache template
+using the custom Mustache template (`example.mustache`)
 
 ```mustache
 {{#files}}
@@ -48,7 +48,7 @@ using the custom Mustache template
 {{/files}}
 ```
 
-saved in `example.mustache`, by running
+by running
 
 ```
 protoc --doc_out=example.mustache,example.txt:. Person.proto Pet.proto
