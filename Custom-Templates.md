@@ -1,4 +1,4 @@
-You can use a custom Mustache template to control the output from the tool. When generating documentation, the custom template is fed data from the parsed `.proto` files.
+You can use a custom [Mustache](http://mustache.github.io/) template to control the output from the tool. When generating documentation, the custom template is fed data from the parsed `.proto` files.
 
 ## Template Input Data
 
