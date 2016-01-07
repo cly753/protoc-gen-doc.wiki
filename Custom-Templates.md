@@ -119,7 +119,7 @@ The custom Mustache template is instantiated with data having the following stru
       * `value_number`: Number of enumeration value.
       * `value_description`: Description of enumeration value.
   * `file_has_extensions`: `true` if any extensions are defined in the scope of this file.
-  * `file_extensions`: Array of objects, each with the same structure as those in `message_extensions` but without any `extension_scope_*` fields.
+  * `file_extensions`: Same as `message_extensions`, but without any `extension_scope_*`.
 * `scalar_value_types`: Array of objects, each with the structure:
   * `scalar_value_proto_type`: Scalar value Protocol Buffers type name (e.g. "sfixed64").
   * `scalar_value_cpp_type`: Scalar value C++ type name (e.g. "int64").
