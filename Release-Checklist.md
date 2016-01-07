@@ -17,15 +17,17 @@
 
 OBS doesn't have the EPEL repositories, so do
 
-    yum install -y epel-release
-    yum install -y protobuf-devel
-    yum install -y qt5-qtbase-devel
-    yum install -y gcc-c++
-    yum install -y make
-    yum install -y rpm-build
-    mkdir -p /root/rpmbuild/SOURCES
-    curl -L -o /root/rpmbuild/SOURCES/vX.Y.tar.gz https://github.com/estan/protoc-gen-doc/archive/vX.Y.tar.gz
-    tar xf /root/rpmbuild/SOURCES/vX.Y.tar.gz
-    rpmbuild -bb protoc-gen-doc-X.Y/pkg/protoc-gen-doc.spec
-
-in a `centos:7` Docker image, copy `/root/rpmbuild/RPMS/x86_64/protoc-gen-doc-X.Y-1.el7.centos.x86_64.rpm` out of it and attach it to the GitHub release.
+```
+[root@10635c41c547 /]# cat > mkrpm.sh
+yum install -y epel-release
+yum install -y protobuf-devel
+yum install -y qt5-qtbase-devel
+yum install -y gcc-c++
+yum install -y make
+yum install -y rpm-build
+mkdir -p /root/rpmbuild/SOURCES
+curl -L -o /root/rpmbuild/SOURCES/v${1}.tar.gz https://github.com/estan/protoc-gen-doc/archive/v${1}.tar.gz
+tar xf /root/rpmbuild/SOURCES/v${1}.tar.gz
+rpmbuild -bb protoc-gen-doc-${1}/pkg/protoc-gen-doc.spec
+```
+followed by `bash mkrpm.sh X.Y` in a `centos:7` Docker image and then copy `/root/rpmbuild/RPMS/x86_64/protoc-gen-doc-X.Y-1.el7.centos.x86_64.rpm` out of it.
