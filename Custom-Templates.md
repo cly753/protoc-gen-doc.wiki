@@ -1,5 +1,9 @@
 The tool supports full customization of the output format according to a user-provided [Mustache](http://mustache.github.io/) template.
 
+* [Basic Example](#basic-example)
+* [Template Input Data Format](#template-input-data-format)
+* [Available Mustache Lambdas](#available-mustache-lambdas)
+
 ## Basic Example
 
 Generating documentation from
