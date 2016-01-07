@@ -67,7 +67,7 @@ would result in the output
       optional Person owner Owner of the pet.
 ```
 
-being saved in `example.txt`.
+being saved in `example.txt` in the current working directory.
 
 ## Template Input Data Format
 
