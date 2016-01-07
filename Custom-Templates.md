@@ -121,7 +121,7 @@ The custom Mustache template is instantiated with data having the following stru
 
 **Note 3:** The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively. No guarantee is given about the order of elements in other arrays.
 
-**Note 4:** The `scalar_value_type` array is always the same and included for the convenience of template authors who may wish to present the scalar value types as part of their documentation. It's content is taken from the table in the Google Protocol Buffers documentation.
+**Note 4:** The `scalar_value_type` array is always the same and included for the convenience of template authors who may wish to present the scalar value types as part of their documentation. Its content is taken from the table in the Google Protocol Buffers documentation.
 
 ## Available Mustache Lambdas
 
