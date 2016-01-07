@@ -47,7 +47,9 @@ using the custom Mustache template
 saved in `example.mustache`, by running
 
 ```
+protoc --doc_out=example.mustache,example.txt:. Person.proto Pet.proto
 ```
+
 would result in the output
 
 ```
@@ -64,6 +66,8 @@ would result in the output
       required string animal Type of animal.
       optional Person owner Owner of the pet.
 ```
+
+being saved in `example.txt`.
 
 ## Template Input Data Format
 
