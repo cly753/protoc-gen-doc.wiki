@@ -127,7 +127,7 @@ The custom Mustache template is instantiated with data having the following stru
   * `scalar_value_python_type`: Scalar value Python type name (e.g. "int/long").
   * `scalar_value_notes`: Notes about this scalar value type.
 
-**Note 1:** In the above, "full name" refers to the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while "long name" is the same as the full name, but with the package part omitted. For scalar values, the name, full name and long name are always the same (e.g. `int32`).
+**Note 1:** In the above, "full name" refers to the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while "long name" is the same as the full name, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. `int32`).
 
 **Note 2:** In the above, "Description" refers to the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
 
