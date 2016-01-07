@@ -44,6 +44,10 @@ using the custom Mustache template
 {{/files}}
 ```
 
+saved in `example.mustache`, by running
+
+```
+```
 would result in the output
 
 ```
