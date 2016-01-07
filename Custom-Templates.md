@@ -106,9 +106,9 @@ The custom Mustache template is instantiated with data having the following stru
       * `extension_containing_type`: Name of extended type.
       * `extension_containing_full_type`: Full name of extended type.
       * `extension_containing_long_type`: Long name of extended type.
-      * `extension_scope_type`: Name of type in which extension is defined.
-      * `extension_scope_full_type`: Full name of type in which extension is defined.
-      * `extension_scope_long_type`: Long name of type in which extension is defined.
+      * `extension_scope_type`: Name of extension scope type.
+      * `extension_scope_full_type`: Full name of extension scope type.
+      * `extension_scope_long_type`: Long name of extension scope type.
   * `file_enums`: Array of objects, each with the structure:
     * `enum_name`: Name of enumeration.
     * `enum_full_name`: Full name of enumeration.
