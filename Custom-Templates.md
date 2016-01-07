@@ -91,9 +91,9 @@ The custom Mustache template is instantiated with data having the following stru
       * `extension_full_type`: Full name of extension type.
       * `extension_long_type`: Long name of extension type.
       * `extension_number`: Extension number.
-      * `extension_containing_type`: Name of type being extended.
-      * `extension_containing_full_type`: Full name of type being extended.
-      * `extension_containing_long_type`: Long name of type being extended.
+      * `extension_containing_type`: Name of extended type.
+      * `extension_containing_full_type`: Full name of extended type.
+      * `extension_containing_long_type`: Long name of extended type.
       * `extension_scope_type`: Name of type in which extension is defined.
       * `extension_scope_full_type`: Full name of type in which extension is defined.
       * `extension_scope_long_type`: Long name of type in which extension is defined.
