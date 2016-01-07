@@ -1,238 +1,127 @@
-You can use a custom [Mustache](http://mustache.github.io/) template to control the output from the tool. When generating documentation, the custom template is fed data from the parsed `.proto` files.
+The tool supports full customization of the output format according to a user-provided [Mustache](http://mustache.github.io/) template.
 
-## Template Input Data
+## Basic Example
 
-Since an example says more than a thousand words, let's say we generate documentation from the following two `.proto` files:
+Generating documentation from
 
 ```protobuf
 // Person.proto
 
 /// Describes a person.
 message Person {
-    /// Describes a person's gender.
-    enum Gender {
-        MAN = 0;     /// The person is a man.
-        WOMAN = 1;   /// The person is a woman.
-        UNKNOWN = 2; /// The person has unknown gender.
-    }
-
-    required int32 id = 1;       /// Numeric ID.
-    required string name = 2;    /// Name of the person.
-    optional Gender gender = 3;  /// Gender of the person.
-    optional string details = 4; /// Optional details.
-
-    extensions 100 to max;
+    required string name = 1;  /// Name of person.
+    required int32 age = 2;    /// Age of person.
 }
 ```
 
+and
+
 ```protobuf
-// Teacher.proto
+// Pet.proto
 
 import "Person.proto";
 
-/// The various departments at the school.
-enum Department {
-    MATHS = 1;    /// The maths department.
-    PHYSICS = 2;  /// The physics department.
-}
-
-/// Describes a teacher at the school.
-message Teacher {
-    required Department department = 1; /// Teacher's department.
-    optional string room_number = 2;    /// Room number or name.
-
-    extend Person {
-        /// Salary extension for the Person message.
-        optional int32 salary = 100;
-    }
+/// Describes a pet.
+message Pet {
+    required string animal = 1; /// Type of animal.
+    optional Person owner = 2;  /// Owner of the pet.
 }
 ```
 
-The custom Mustache template will then be rendered with data corresponding to the following JSON document:
+using the custom Mustache template
 
-```json
-{
-    "files": [
-        {
-            "file_name": "Person.proto",
-            "file_package": "",
-            "file_messages": [
-                {
-                    "message_name": "Person",
-                    "message_full_name": "Person",
-                    "message_long_name": "Person",
-                    "message_description": "Describes a person.",
-                    "message_has_extensions": false,
-                    "message_extensions": [
-                    ],
-                    "message_fields": [
-                        {
-                            "field_description": "Numeric ID.",
-                            "field_full_type": "int32",
-                            "field_label": "required",
-                            "field_long_type": "int32",
-                            "field_name": "id",
-                            "field_type": "int32"
-                        },
-                        {
-                            "field_description": "Name of the person.",
-                            "field_full_type": "string",
-                            "field_label": "required",
-                            "field_long_type": "string",
-                            "field_name": "name",
-                            "field_type": "string"
-                        },
-                        {
-                            "field_description": "Gender of the person.",
-                            "field_full_type": "Person.Gender",
-                            "field_label": "optional",
-                            "field_long_type": "Person.Gender",
-                            "field_name": "gender",
-                            "field_type": "Gender"
-                        },
-                        {
-                            "field_description": "Optional details.",
-                            "field_full_type": "string",
-                            "field_label": "optional",
-                            "field_long_type": "string",
-                            "field_name": "details",
-                            "field_type": "string"
-                        }
-                    ]
-                }
-            ],
-            "file_enums": [
-                {
-                    "enum_description": "Describes a person's gender.",
-                    "enum_full_name": "Person.Gender",
-                    "enum_long_name": "Person.Gender",
-                    "enum_name": "Gender",
-                    "enum_values": [
-                        {
-                            "value_description": "The person is a man.",
-                            "value_name": "MAN",
-                            "value_number": 0
-                        },
-                        {
-                            "value_description": "The person is a woman.",
-                            "value_name": "WOMAN",
-                            "value_number": 1
-                        },
-                        {
-                            "value_description": "The person has unknown gender.",
-                            "value_name": "UNKNOWN",
-                            "value_number": 2
-                        }
-                    ]
-                }
-            ],
-            "file_has_extensions": false,
-            "file_extensions": [
-            ]
-        },
-        {
-            "file_name": "Teacher.proto",
-            "file_package": "",
-            "file_messages": [
-                {
-                    "message_full_name": "Teacher",
-                    "message_long_name": "Teacher",
-                    "message_name": "Teacher",
-                    "message_description": "Describes a teacher at the school.",
-                    "message_has_extensions": true,
-                    "message_extensions": [
-                        {
-                            "extension_containing_full_type": "Person",
-                            "extension_containing_long_type": "Person",
-                            "extension_containing_type": "Person",
-                            "extension_description": "Salary extension for the Person message.",
-                            "extension_full_name": "Teacher.salary",
-                            "extension_full_type": "int32",
-                            "extension_label": "optional",
-                            "extension_long_name": "Person.salary",
-                            "extension_long_type": "int32",
-                            "extension_name": "salary",
-                            "extension_number": "100",
-                            "extension_scope_full_type": "Teacher",
-                            "extension_scope_long_type": "Teacher",
-                            "extension_scope_type": "Teacher",
-                            "extension_type": "int32"
-                        }
-                    ],
-                    "message_fields": [
-                        {
-                            "field_description": "Teacher's department.",
-                            "field_full_type": "Department",
-                            "field_label": "required",
-                            "field_long_type": "Department",
-                            "field_name": "department",
-                            "field_type": "Department"
-                        },
-                        {
-                            "field_description": "Room number or name.",
-                            "field_full_type": "string",
-                            "field_label": "optional",
-                            "field_long_type": "string",
-                            "field_name": "room_number",
-                            "field_type": "string"
-                        }
-                    ]
-                }
-            ],
-            "file_enums": [
-                {
-                    "enum_description": "The various departments at the school.",
-                    "enum_full_name": "Department",
-                    "enum_long_name": "Department",
-                    "enum_name": "Department",
-                    "enum_values": [
-                        {
-                            "value_description": "The maths department.",
-                            "value_name": "MATHS",
-                            "value_number": 1
-                        },
-                        {
-                            "value_description": "The physics department.",
-                            "value_name": "PHYSICS",
-                            "value_number": 2
-                        }
-                    ]
-                }
-            ],
-            "file_has_extensions": false,
-            "file_extensions": [
-            ]
-        }
-    ]
-}
+```mustache
+{{#files}}
+  File: {{file_name}}
+  {{#file_messages}}
+    Message: {{message_name}}
+    Description: {{message_description}}
+    Fields:
+    {{#message_fields}}
+      {{field_label}} {{field_type}} {{field_name}} {{field_description}}
+    {{/message_fields}}
+  {{/file_messages}}
+{{/files}}
 ```
 
-Under the top-level key "files" is a list of each processed `.proto` file. Each file object has lists of the messages, enums and extensions defined in the file, under the keys "file_messages", "file_enums" and "file_extensions", respectively. The formats of the objects held in these lists should be fairly evident from the above.
+would result in the output
 
-## Scalar Value Types
-
-In case you want to present the scalar value types that Google Protocol Buffers offers as part of your documentation output, a list describing these types (taken from Google Protocol Buffers documentation) is included under the key "scalar_value_types" in the top-level object. The list has the following format:
-
-```json
-    "scalar_value_types": [
-        {
-            "scalar_value_cpp_type": "int64",
-            "scalar_value_java_type": "long",
-            "scalar_value_notes": "Always eight bytes.",
-            "scalar_value_proto_type": "sfixed64",
-            "scalar_value_python_type": "int/long"
-        },
-        {
-            "scalar_value_cpp_type": "bool",
-            "scalar_value_java_type": "boolean",
-            "scalar_value_notes": "",
-            "scalar_value_proto_type": "bool",
-            "scalar_value_python_type": "boolean"
-        }
-    ]
+```
+  File: Person.proto
+    Message: Person
+    Description: Describes a person.
+    Fields:
+      required string name Name of person.
+      required int32 age Age of person.
+  File: Pet.proto
+    Message: Pet
+    Description: Describes a pet.
+    Fields:
+      required string animal Type of animal.
+      optional Person owner Owner of the pet.
 ```
 
-There's one entry for each scalar value type, but the list above has been shortened for brevity.
+## Template Data
+
+The custom Mustache template is instantiated with data having the following structure:
+
+* `files`: Array of objects, each with the structure:
+  * `file_name`: Name of processed file.
+  * `file_package`: Package of processed file, or an empty string.
+  * `file_messages`: Array of objects, each with the structure:
+    * `message_name`: Name of message.
+    * `message_full_name`: Full name of message.
+    * `message_long_name`: Long name of message.
+    * `message_description`: Description of message.
+    * `message_fields`: Array of objects, each with the structure:
+      * `field_name`: Name of field.
+      * `field_description`: Description of field.
+      * `field_label`: Field label ("required", "optional" or "repeated").
+      * `field_type`: Name of field type.
+      * `field_full_type`: Full name of field type.
+      * `field_long_type`: Long name of field type.
+    * `message_has_extensions`: `true` if message has any nested extensions.
+    * `message_extensions`: Array of objects, each with the structure:
+      * `extension_name`: Name of extension.
+      * `extension_full_name`: Full name of extension.
+      * `extension_long_name`: Long name of extension.
+      * `extension_description`: Description of extension.
+      * `extension_label`: Extension label ("optional" or "repeated").
+      * `extension_type`: Name of extension type.
+      * `extension_full_type`: Full name of extension type.
+      * `extension_long_type`: Long name of extension type.
+      * `extension_number`: Extension number.
+      * `extension_containing_type`: Name of type being extended.
+      * `extension_containing_full_type`: Full name of type being extended.
+      * `extension_containing_long_type`: Long name of type being extended.
+      * `extension_scope_type`: Name of type in which extension is defined.
+      * `extension_scope_full_type`: Full name of type in which extension is defined.
+      * `extension_scope_long_type`: Long name of type in which extension is defined.
+  * `file_enums`: Array of objects, each with the structure:
+    * `enum_name`: Name of enumeration.
+    * `enum_full_name`: Full name of enumeration.
+    * `enum_long_name`: Long name of enumeration.
+    * `enum_description`: Description of enumeration.
+    * `enum_values`: Array of objects, each with the structure:
+      * `value_name`: Name of enumeration value.
+      * `value_number`: Number of enumeration value.
+      * `value_description`: Description of enumeration value.
+  * `file_has_extensions`: `true` if any extensions are in the scope of this file.
+  * `file_extensions`: Array of objects, each with the same structure as those in `message_extensions` but without any `extension_scope_*` fields.
+* `scalar_value_types`: Array of objects, each with the structure:
+  * `scalar_value_proto_type`: Scalar value Protocol Buffers type name (e.g. "sfixed64").
+  * `scalar_value_cpp_type`: Scalar value C++ type name (e.g. "int64").
+  * `scalar_value_java_type`: Scalar value Java type name (e.g. "long").
+  * `scalar_value_python_type`: Scalar value Python type name (e.g. "int/long").
+  * `scalar_value_notes`: Notes about this scalar value type.
+
+**Note 1:** In the above, "full name" refers to the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while "long name" is the same as the full name, but with the package part omitted. For scalar values, the name, full name and long name are always the same (e.g. `int32`).
+
+**Note 2:** In the above, "Description" refers to the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
+
+**Note 3:** The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively. No guarantee is given about the order of elements in other arrays.
+
+**Note 4:** The `scalar_value_type` array is always the same and included for the convenience of template authors who may wish to present the scalar value types as part of their documentation. It's content is taken from the table in the Google Protocol Buffers documentation.
 
 ## Available Mustache Lambdas
 
