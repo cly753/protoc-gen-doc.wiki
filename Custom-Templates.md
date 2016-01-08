@@ -127,15 +127,15 @@ The custom Mustache template is instantiated with data having the following stru
   * `scalar_value_python_type`: Python type name (e.g. "int/long").
   * `scalar_value_notes`: Notes about this scalar value type.
 
-### Notes
-
 <a name="full-long-name"><sup>1</sup></a> `*_full_name` fields hold the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while `*_long_name` is the same as the full name, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. "int32").
 
 <a name="descriptions"><sup>2</sup></a> `*_description` fields hold the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
 
 <a name="scalar-value-types"><sup>3</sup></a> The `scalar_value_type` array is always the same and included for the convenience of template authors who may wish to present the available scalar value types as part of their documentation. Its content is taken from the table in the Google Protocol Buffers documentation.
 
-**Note on Order:** The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively, while `message_fields`, `message_extensions` and `enum_values` are in the same order as in the `.proto` file. No guarantee is given about the order of elements in other arrays.
+### Array Order Guarantees
+
+The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively, while `message_fields`, `message_extensions` and `enum_values` are in the same order as in the `.proto` file. No guarantee is given about the order of elements in other arrays.
 
 ## Available Mustache Lambdas
 
