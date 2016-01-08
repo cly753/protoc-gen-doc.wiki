@@ -141,6 +141,6 @@ The custom Mustache template is instantiated with data having the following stru
 
 The tool also provides a couple of Mustache lambdas that can be useful if you're generating Markdown, HTML or DocBook:
 
-* `{#nobr}...{/nobr}` strips LF and CRLF sequences.
-* `{#p}...{/p}` wraps each blank-line separated paragraph in `<p>...</p>`.
-* `{#para}...{/para}` wraps each blank-line separated paragraph in `<para>...</para>`.
+* `{{#nobr}}...{{/nobr}}` strips LF and CRLF sequences.
+* `{{#p}}...{{/p}}` wraps each blank-line separated paragraph in `<p>...</p>`.
+* `{{#para}}...{{/para}}` wraps each blank-line separated paragraph in `<para>...</para>`.
