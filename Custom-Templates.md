@@ -166,8 +166,8 @@ The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alpha
 
 The tool also provides a couple of Mustache lambdas that can be useful if you're generating Markdown, HTML or DocBook:
 
-| Lambda                  | Description                                                |
-| ----------------------- | ---------------------------------------------------------- |
-| `{{#nobr}}...{{/nobr}}` | Strips LF and CRLF sequences.                              |
-| `{{#p}}...{{/p}}`       | Wraps each blank-line separated paragraph in `<p>...</p>`. |
-| `{{#para}}...{{/para}}` | Wraps each blank-line separated paragraph in `<p>...</p>`. |
+| Lambda                  | Description                                                  |
+| ----------------------- | ------------------------------------------------------------ |
+| `{{#nobr}}...{{/nobr}}` | Strips LF and CRLF sequences.                                |
+| `{{#p}}...{{/p}}`       | Wraps blank-line separated paragraphs in `<p>...</p>`.       |
+| `{{#para}}...{{/para}}` | Wraps blank-line separated paragraphs in `<para>...</para>`. |
