@@ -82,9 +82,9 @@ The custom Mustache template is instantiated with data having the following stru
   * `file_package`: Package of processed file, or an empty string.
   * `file_messages`: Array of objects, each with the structure:
     * `message_name`: Name of message.
-    * `message_full_name`: Full name of message.
+    * `message_full_name`: Full name of message. <sup>[1](#full-long-name)</sup>
     * `message_long_name`: Long name of message.
-    * `message_description`: Description of message.
+    * `message_description`: Description of message. <sup>[2](#descriptions)</sup>
     * `message_fields`: Array of objects, each with the structure:
       * `field_name`: Name of field.
       * `field_description`: Description of field.
@@ -120,20 +120,22 @@ The custom Mustache template is instantiated with data having the following stru
       * `value_description`: Description of enumeration value.
   * `file_has_extensions`: `true` if any extensions are defined at file scope.
   * `file_extensions`: Same as `message_extensions`, but no `extension_scope_*` fields.
-* `scalar_value_types`: Array of objects, each with the structure:
+* `scalar_value_types`: Array of objects, each with the structure: <sup>[3](#scalar-value-types)</sup>
   * `scalar_value_proto_type`: Google Protocol Buffers type name (e.g. "sfixed64").
   * `scalar_value_cpp_type`: C++ type name (e.g. "int64").
   * `scalar_value_java_type`: Java type name (e.g. "long").
   * `scalar_value_python_type`: Python type name (e.g. "int/long").
   * `scalar_value_notes`: Notes about this scalar value type.
 
-**Note 1:** `*_full_name` fields hold the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while `*_long_name` is the same as the full name, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. "int32").
+### Notes
 
-**Note 2:** `*_description` fields hold the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
+<a name="full-long-name"><sup>1</sup></a> `*_full_name` fields hold the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while `*_long_name` is the same as the full name, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. "int32").
 
-**Note 3:** The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively, while `message_fields`, `message_extensions` and `enum_values` are in the same order as in the `.proto` file. No guarantee is given about the order of elements in other arrays.
+<a name="descriptions"><sup>2</sup></a> `*_description` fields hold the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
 
-**Note 4:** The `scalar_value_type` array is always the same and included for the convenience of template authors who may wish to present the available scalar value types as part of their documentation. Its content is taken from the table in the Google Protocol Buffers documentation.
+<a name="scalar-value-types"><sup>3</sup></a> The `scalar_value_type` array is always the same and included for the convenience of template authors who may wish to present the available scalar value types as part of their documentation. Its content is taken from the table in the Google Protocol Buffers documentation.
+
+**Note on Order:** The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively, while `message_fields`, `message_extensions` and `enum_values` are in the same order as in the `.proto` file. No guarantee is given about the order of elements in other arrays.
 
 ## Available Mustache Lambdas
 
