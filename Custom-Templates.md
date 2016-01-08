@@ -121,10 +121,10 @@ The custom Mustache template is instantiated with data having the following stru
   * `file_has_extensions`: `true` if any extensions are defined at file scope.
   * `file_extensions`: Same as `message_extensions`, but no `extension_scope_*` fields.
 * `scalar_value_types`: Array of objects, each with the structure:
-  * `scalar_value_proto_type`: Scalar value Protocol Buffers type name (e.g. "sfixed64").
-  * `scalar_value_cpp_type`: Scalar value C++ type name (e.g. "int64").
-  * `scalar_value_java_type`: Scalar value Java type name (e.g. "long").
-  * `scalar_value_python_type`: Scalar value Python type name (e.g. "int/long").
+  * `scalar_value_proto_type`: Google Protocol Buffers type name (e.g. "sfixed64").
+  * `scalar_value_cpp_type`: C++ type name (e.g. "int64").
+  * `scalar_value_java_type`: Java type name (e.g. "long").
+  * `scalar_value_python_type`: Python type name (e.g. "int/long").
   * `scalar_value_notes`: Notes about this scalar value type.
 
 **Note 1:** In the above, "full name" refers to the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while "long name" is the same as the full name, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. `int32`).
