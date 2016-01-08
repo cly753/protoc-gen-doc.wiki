@@ -6,26 +6,20 @@
 6. `git push --tags`
 7. Upload new `_service` to [Open Build Service](https://build.opensuse.org/package/show/home:estan:protoc-gen-doc/protoc-gen-doc).
 8. Build Windows `.zip` from `vX.Y` tag in VirtualBox.
-9. Build CentOS 7 x64 `.rpm` in Docker container (see below).
+9. Build CentOS 7 x64 `.rpm` in Docker container and update repo:
+  1. `git checkout gh-pages`
+  2. `make VERSION=X.Y`
+  3. `git commit`
+  4. `git push origin gh-pages`
+  5. `git checkout master`
 10. Create [GitHub Release](https://github.com/estan/protoc-gen-doc/releases) for tag `vX.Y`.
   1. Attach Windows `.zip`.
   2. Attach CentOS 7 x64 `.rpm`.
 
-## CentOS 7 RPM
+## Test the CentOS 7 x64 repo
 
-OBS doesn't have the EPEL repositories, so do
+In a `docker run -t -i centos:7 /bin/bash` shell:
 
-```
-[root@10635c41c547 /]# cat > mkrpm.sh
-yum install -y epel-release
-yum install -y protobuf-devel
-yum install -y qt5-qtbase-devel
-yum install -y gcc-c++
-yum install -y make
-yum install -y rpm-build
-mkdir -p /root/rpmbuild/SOURCES
-curl -L -o /root/rpmbuild/SOURCES/v${1}.tar.gz https://github.com/estan/protoc-gen-doc/archive/v${1}.tar.gz
-tar xf /root/rpmbuild/SOURCES/v${1}.tar.gz
-rpmbuild -bb protoc-gen-doc-${1}/pkg/protoc-gen-doc.spec
-```
-followed by `bash mkrpm.sh X.Y` in a `centos:7` Docker image and then copy `/root/rpmbuild/RPMS/x86_64/protoc-gen-doc-X.Y-1.el7.centos.x86_64.rpm` out of it.
+    curl -o /etc/yum.repos.d/protoc-gen-doc.repo https://estan.github.io/protoc-gen-doc/protoc-gen-doc.repo
+    yum install -y epel-release
+    yum install -y protoc-gen-doc
