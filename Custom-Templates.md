@@ -127,9 +127,9 @@ The custom Mustache template is instantiated with data having the following stru
   * `scalar_value_python_type`: Python type name (e.g. "int/long").
   * `scalar_value_notes`: Notes about this scalar value type.
 
-**Note 1:** In the above, "full name" refers to the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while "long name" is the same as the full name, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. "int32").
+**Note 1:** "full name" refers to the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`, while "long name" is the same as the full name, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. "int32").
 
-**Note 2:** In the above, "description" refers to the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
+**Note 2:** "description" refers to the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
 
 **Note 3:** The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively, while `message_fields`, `message_extensions` and `enum_values` are in the same order as in the `.proto` file. No guarantee is given about the order of elements in other arrays.
 
