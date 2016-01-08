@@ -6,10 +6,10 @@ The tool supports full customization of the output format according to a user-pr
 
 ## Basic Example
 
-With
+Generating documentation from
 
 <table>
-<tr><td><b>Person.proto</b></td><td><b>Pet.proto</b></td><td><b>example.mustache</b></td></tr>
+<tr><td><b>Person.proto</b></td><td><b>Pet.proto</b></td></tr>
 <tr>
 <td valign="top">
 <pre lang="protobuf">
@@ -37,6 +37,14 @@ message Pet {
 }
 </pre>
 </td>
+</tr>
+</table>
+
+using the custom Mustache template
+
+<table>
+<tr><td><b>example.mustache</b></td></tr>
+<tr>
 <td>
 <pre>
 {{#files}}
@@ -56,9 +64,17 @@ File: {{file_name}}
 </tr>
 </table>
 
-running `protoc --doc_out=example.mustache,example.txt:. Person.proto Pet.proto` will produce
+by running
 
-```
+    protoc --doc_out=example.mustache,example.txt:. Person.proto Pet.proto
+
+will produce
+
+<table>
+<tr><td><b>example.txt</b></td></tr>
+<tr>
+<td>
+<pre>
 File: Person.proto
   Message: Person
   Description: Describes a person.
@@ -75,9 +91,12 @@ File: Pet.proto
       Type of animal.
     owner
       Owner of the pet.
-```
+</pre>
+</td>
+</tr>
+</table>
 
-in `example.txt` in the current working directory.
+in the current working directory.
 
 ## Template Input Data Format
 
