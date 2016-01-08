@@ -13,9 +13,7 @@
   4. `git commit`
   5. `git push origin gh-pages`
   6. `git checkout master`
-10. Create [GitHub Release](https://github.com/estan/protoc-gen-doc/releases) for tag `vX.Y`.
-  1. Attach Windows `.zip`.
-  2. Attach CentOS 7 x64 `.rpm`.
+10. Create [GitHub Release](https://github.com/estan/protoc-gen-doc/releases) for tag `vX.Y`, attach Windows `.zip`.
 
 ## Test the CentOS 7 x64 repo
 
