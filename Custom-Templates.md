@@ -9,9 +9,9 @@ The tool supports fully custom output formats through a user-provided [Mustache]
 Generating documentation from
 
 <table>
-<tr><td><b>Person.proto</b></td><td><b>Pet.proto</b></td></tr>
-<tr>
-<td valign="top">
+  <tr><td><b>Person.proto</b></td><td><b>Pet.proto</b></td></tr>
+  <tr>
+    <td valign="top">
 <pre lang="protobuf">
 /// Describes a person.
 message Person {
@@ -22,8 +22,8 @@ message Person {
   required int32 age = 2;
 }
 </pre>
-</td>
-<td valign="top">
+    </td>
+    <td valign="top">
 <pre lang="protobuf">
 import "Person.proto";
 
@@ -36,16 +36,16 @@ message Pet {
     optional Person owner = 2;
 }
 </pre>
-</td>
-</tr>
+    </td>
+  </tr>
 </table>
 
 using the custom Mustache template
 
 <table>
-<tr><td><b>example.mustache</b></td></tr>
-<tr>
-<td>
+  <tr><td><b>example.mustache</b></td></tr>
+  <tr>
+    <td>
 <pre>
 {{#files}}
 File: {{file_name}}
@@ -60,8 +60,8 @@ File: {{file_name}}
 {{/file_messages}}
 {{/files}}
 </pre>
-</td>
-</tr>
+    </td>
+  </tr>
 </table>
 
 by running
