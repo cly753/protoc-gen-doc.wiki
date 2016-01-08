@@ -6,72 +6,78 @@ The tool supports full customization of the output format according to a user-pr
 
 ## Basic Example
 
-Generating documentation from
+With
 
-```protobuf
-// Person.proto
-
+<table>
+<tr><td><b>Person.proto</b></td><td><b>Pet.proto</b></td><td><b>example.mustache</b></td></tr>
+<tr>
+<td valign="top">
+<pre lang="protobuf">
 /// Describes a person.
 message Person {
-    required string name = 1;  /// Name of person.
-    required int32 age = 2;    /// Age of person.
+  /// Name of person.
+  required string name = 1;
+
+  /// Age of person.
+  required int32 age = 2;
 }
-```
-
-and
-
-```protobuf
-// Pet.proto
-
+</pre>
+</td>
+<td valign="top">
+<pre lang="protobuf">
 import "Person.proto";
 
 /// Describes a pet.
 message Pet {
-    required string animal = 1; /// Type of animal.
-    optional Person owner = 2;  /// Owner of the pet.
+    /// Type of animal.
+    required string animal = 1;
+
+    /// Owner of the pet.
+    optional Person owner = 2;
 }
-```
-
-using the custom Mustache template (`example.mustache`)
-
-```mustache
+</pre>
+</td>
+<td>
+<pre>
 {{#files}}
-  File: {{file_name}}
-  {{#file_messages}}
-    Message: {{message_name}}
-    Description: {{message_description}}
-    Fields:
-    {{#message_fields}}
-      {{field_label}} {{field_type}} {{field_name}} {{field_description}}
-    {{/message_fields}}
-  {{/file_messages}}
+File: {{file_name}}
+{{#file_messages}}
+  Message: {{message_name}}
+  Description: {{message_description}}
+  Fields:
+  {{#message_fields}}
+    {{field_name}}
+      {{field_description}}
+  {{/message_fields}}
+{{/file_messages}}
 {{/files}}
-```
+</pre>
+</td>
+</tr>
+</table>
 
-by running
-
-```
-protoc --doc_out=example.mustache,example.txt:. Person.proto Pet.proto
-```
-
-would result in the output
+running `protoc --doc_out=example.mustache,example.txt:. Person.proto Pet.proto` will produce
 
 ```
-  File: Person.proto
-    Message: Person
-    Description: Describes a person.
-    Fields:
-      required string name Name of person.
-      required int32 age Age of person.
-  File: Pet.proto
-    Message: Pet
-    Description: Describes a pet.
-    Fields:
-      required string animal Type of animal.
-      optional Person owner Owner of the pet.
+File: Person.proto
+  Message: Person
+  Description: Describes a person.
+  Fields:
+    name
+      Name of person.
+    age
+      Age of person.
+File: Pet.proto
+  Message: Pet
+  Description: Describes a pet.
+  Fields:
+    animal
+      Type of animal.
+    owner
+      Owner of the pet.
 ```
 
-being saved in `example.txt` in the current working directory.
+in `example.txt` in the current working directory.
 
 ## Template Input Data Format
 
