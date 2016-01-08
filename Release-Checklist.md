@@ -9,9 +9,10 @@
 9. Build CentOS 7 x64 `.rpm` in Docker container and update repo:
   1. `git checkout gh-pages`
   2. `make VERSION=X.Y`
-  3. `git commit`
-  4. `git push origin gh-pages`
-  5. `git checkout master`
+  3. `git add repo`
+  4. `git commit`
+  5. `git push origin gh-pages`
+  6. `git checkout master`
 10. Create [GitHub Release](https://github.com/estan/protoc-gen-doc/releases) for tag `vX.Y`.
   1. Attach Windows `.zip`.
   2. Attach CentOS 7 x64 `.rpm`.
