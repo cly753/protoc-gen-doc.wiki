@@ -156,7 +156,7 @@ The custom Mustache template is instantiated with data having the following stru
 
 <a name="descriptions"><sup>2</sup></a> `*_description` fields hold the description obtained from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
 
-<a name="scalar-value-types"><sup>3</sup></a> The `scalar_value_type` array is always the same and included for the convenience of template authors who may wish to present the available scalar value types as part of their documentation. Its content is taken from the table in the Google Protocol Buffers documentation.
+<a name="scalar-value-types"><sup>3</sup></a> The `scalar_value_types` array is always the same and included for the convenience of template authors who may wish to present the available scalar value types as part of their documentation. Its content is taken from the table in the Google Protocol Buffers documentation.
 
 ### Array Order Guarantees
 
