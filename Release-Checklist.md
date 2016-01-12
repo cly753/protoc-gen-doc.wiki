@@ -14,5 +14,5 @@
 
 And for a gold star:
 
-1. Test Linux distro repositories in Docker
+1. Test all package repositories in Docker
 2. Test `.zip` in Windows XP VirtualBox guest
