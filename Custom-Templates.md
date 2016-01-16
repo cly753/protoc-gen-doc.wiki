@@ -104,7 +104,7 @@ The custom Mustache template is instantiated with data having the following stru
 
 * `files`: Array of objects, each with the structure:
   * `file_name`: Name of processed file.
-  * `file_description`: Name of processed file. <sup>[1](#descriptions)</sup>
+  * `file_description`: Description of processed file. <sup>[1](#descriptions)</sup>
   * `file_package`: Package of processed file, or an empty string.
   * `file_messages`: Array of objects, each with the structure:
     * `message_name`: Name of message.
