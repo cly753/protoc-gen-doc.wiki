@@ -104,47 +104,48 @@ The custom Mustache template is instantiated with data having the following stru
 
 * `files`: Array of objects, each with the structure:
   * `file_name`: Name of processed file.
+  * `file_description`: Name of processed file. <sup>[1](#descriptions)</sup>
   * `file_package`: Package of processed file, or an empty string.
   * `file_messages`: Array of objects, each with the structure:
     * `message_name`: Name of message.
-    * `message_full_name`: Full name of message. <sup>[1](#full-long-name)</sup>
-    * `message_long_name`: Long name of message. <sup>[1](#full-long-name)</sup>
-    * `message_description`: Description of message. <sup>[2](#descriptions)</sup>
+    * `message_full_name`: Full name of message. <sup>[2](#full-long-name)</sup>
+    * `message_long_name`: Long name of message. <sup>[2](#full-long-name)</sup>
+    * `message_description`: Description of message. <sup>[1](#descriptions)</sup>
     * `message_fields`: Array of objects, each with the structure:
       * `field_name`: Name of field.
-      * `field_description`: Description of field. <sup>[2](#descriptions)</sup>
+      * `field_description`: Description of field. <sup>[1](#descriptions)</sup>
       * `field_label`: Field label ("required", "optional" or "repeated").
       * `field_type`: Name of field type.
-      * `field_full_type`: Full name of field type. <sup>[1](#full-long-name)</sup>
-      * `field_long_type`: Long name of field type. <sup>[1](#full-long-name)</sup>
+      * `field_full_type`: Full name of field type. <sup>[2](#full-long-name)</sup>
+      * `field_long_type`: Long name of field type. <sup>[2](#full-long-name)</sup>
       * `field_default_value`: Default value of field, or an empty string. <sup>[3](#default-values)</sup>
     * `message_has_extensions`: `true` if message has any nested extensions.
     * `message_extensions`: Array of objects, each with the structure:
       * `extension_name`: Name of extension.
-      * `extension_full_name`: Full name of extension. <sup>[1](#full-long-name)</sup>
-      * `extension_long_name`: Long name of extension. <sup>[1](#full-long-name)</sup>
-      * `extension_description`: Description of extension. <sup>[2](#descriptions)</sup>
+      * `extension_full_name`: Full name of extension. <sup>[2](#full-long-name)</sup>
+      * `extension_long_name`: Long name of extension. <sup>[2](#full-long-name)</sup>
+      * `extension_description`: Description of extension. <sup>[1](#descriptions)</sup>
       * `extension_label`: Extension label ("optional" or "repeated").
       * `extension_type`: Name of extension type.
-      * `extension_full_type`: Full name of extension type. <sup>[1](#full-long-name)</sup>
-      * `extension_long_type`: Long name of extension type. <sup>[1](#full-long-name)</sup>
+      * `extension_full_type`: Full name of extension type. <sup>[2](#full-long-name)</sup>
+      * `extension_long_type`: Long name of extension type. <sup>[2](#full-long-name)</sup>
       * `extension_number`: Extension number.
       * `extension_default_value`: Default value of extension, or an empty string. <sup>[3](#default-values)</sup>
       * `extension_containing_type`: Name of extended type.
-      * `extension_containing_full_type`: Full name of extended type. <sup>[1](#full-long-name)</sup>
-      * `extension_containing_long_type`: Long name of extended type. <sup>[1](#full-long-name)</sup>
+      * `extension_containing_full_type`: Full name of extended type. <sup>[2](#full-long-name)</sup>
+      * `extension_containing_long_type`: Long name of extended type. <sup>[2](#full-long-name)</sup>
       * `extension_scope_type`: Name of extension scope type.
-      * `extension_scope_full_type`: Full name of extension scope type. <sup>[1](#full-long-name)</sup>
-      * `extension_scope_long_type`: Long name of extension scope type. <sup>[1](#full-long-name)</sup>
+      * `extension_scope_full_type`: Full name of extension scope type. <sup>[2](#full-long-name)</sup>
+      * `extension_scope_long_type`: Long name of extension scope type. <sup>[2](#full-long-name)</sup>
   * `file_enums`: Array of objects, each with the structure:
     * `enum_name`: Name of enumeration.
-    * `enum_full_name`: Full name of enumeration. <sup>[1](#full-long-name)</sup>
-    * `enum_long_name`: Long name of enumeration. <sup>[1](#full-long-name)</sup>
-    * `enum_description`: Description of enumeration. <sup>[2](#descriptions)</sup>
+    * `enum_full_name`: Full name of enumeration. <sup>[2](#full-long-name)</sup>
+    * `enum_long_name`: Long name of enumeration. <sup>[2](#full-long-name)</sup>
+    * `enum_description`: Description of enumeration. <sup>[1](#descriptions)</sup>
     * `enum_values`: Array of objects, each with the structure:
       * `value_name`: Name of enumeration value.
       * `value_number`: Number of enumeration value.
-      * `value_description`: Description of enumeration value. <sup>[2](#descriptions)</sup>
+      * `value_description`: Description of enumeration value. <sup>[1](#descriptions)</sup>
   * `file_has_extensions`: `true` if any extensions are defined at file scope.
   * `file_extensions`: Same as `message_extensions`, but no `extension_scope_*` fields.
 * `scalar_value_types`: Array of objects, each with the structure: <sup>[4](#scalar-value-types)</sup>
@@ -154,9 +155,9 @@ The custom Mustache template is instantiated with data having the following stru
   * `scalar_value_python_type`: Python type name (e.g. "int/long").
   * `scalar_value_notes`: Notes about this scalar value type.
 
-<a name="full-long-name"><sup>1</sup></a> `*_full_*` fields hold the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`. `*_long_*` fields hold the same, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. "int32").
+<a name="descriptions"><sup>1</sup></a> Taken from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
 
-<a name="descriptions"><sup>2</sup></a> Taken from the corresponding documentation comment. If the item is undocumented, the description is an empty string.
+<a name="full-long-name"><sup>2</sup></a> `*_full_*` fields hold the dot separated full name, e.g. "baz.Bar.Foo" if `Foo` is nested in `Bar` in package `baz`. `*_long_*` fields hold the same, but with the package part omitted. If a type is scalar, the name, full name and long name are always the same (e.g. "int32").
 
 <a name="default-values"><sup>3</sup></a> If of type `string`, the `*_default_value` field includes surrounding double quotes. If of type `bytes`, the default value is `0x` followed by a hex representation of the value. Only non-empty if a default value was explicitly specified in the `.proto` file.
 
