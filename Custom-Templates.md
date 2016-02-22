@@ -148,6 +148,21 @@ The custom Mustache template is instantiated with data having the following stru
       * `value_description`: Description of enumeration value. <sup>[1](#descriptions)</sup>
   * `file_has_extensions`: `true` if any extensions are defined at file scope.
   * `file_extensions`: Same as `message_extensions`, but no `extension_scope_*` fields.
+  * `file_has_services`: `true` if any services are defined in the file.
+  * `file_services`: Array of objects, each with the structure:
+    * `service_name`: Name of service.
+    * `service_full_name`: Full name of service. <sup>[2](#full-long-name)</sup>
+    * `service_long_name`: Long name of service. <sup>[2](#full-long-name)</sup>
+    * `service_description`: Description of service. <sup>[1](#descriptions)</sup>
+    * `service_methods`: Array of objects, each with the structure:
+      * `method_name`: Name of method.
+      * `method_description`: Description of method. <sup>[1](#descriptions)</sup>
+      * `method_request_type`: Name of method input type.
+      * `method_request_full_type`: Full name of method input type. <sup>[2](#full-long-name)</sup>
+      * `method_request_long_type`: Long name of method input type. <sup>[2](#full-long-name)</sup>
+      * `method_response_type`: Name of method output type.
+      * `method_response_full_type`: Full name of method output type. <sup>[2](#full-long-name)</sup>
+      * `method_response_long_type`: Long name of method output type. <sup>[2](#full-long-name)</sup>
 * `scalar_value_types`: Array of objects, each with the structure: <sup>[4](#scalar-value-types)</sup>
   * `scalar_value_proto_type`: Google Protocol Buffers type name (e.g. "sfixed64").
   * `scalar_value_cpp_type`: C++ type name (e.g. "int64").
