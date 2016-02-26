@@ -180,7 +180,7 @@ The custom Mustache template is instantiated with data having the following stru
 
 ### Array Order Guarantees
 
-The `file_messages`, `file_enums` and `file_extensions` arrays are ordered alphabetically by `message_long_name`, `enum_long_name` and `extension_long_name`, respectively, while `message_fields`, `message_extensions` and `enum_values` are in the same order as in the `.proto` file. No guarantee is given about the order of elements in other arrays.
+The `file_messages`, `file_enums`, `file_extensions` and `file_services` arrays are ordered alphabetically by `message_long_name`, `enum_long_name`, `extension_long_name` and `service_long_name`, respectively, while `message_fields`, `message_extensions`, `enum_values` and `service_methods` are in the same order as in the `.proto` file. No guarantee is given about the order of elements in other arrays.
 
 ## Available Mustache Lambdas
 
