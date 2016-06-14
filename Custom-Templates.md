@@ -1,4 +1,4 @@
-The tool supports fully custom output formats through a user-provided [Mustache](http://mustache.github.io/) template.
+The tool supports fully custom output formats through user-provided [Mustache](http://mustache.github.io/) templates.
 
 * [Basic Example](#basic-example)
 * [Template Input Data Format](#template-input-data-format)
